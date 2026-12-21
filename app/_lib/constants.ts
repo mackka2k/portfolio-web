@@ -1,11 +1,10 @@
 export const siteConfig = {
 	name: "Evaldas Mackonis",
-	title: "Evaldas - Skilled Web Developer",
+	title: "Evaldas - Web & Mobile Developer",
 	description:
-		"Evaldas Mackonis, full-stack web developer. Creating intuitive, visually stunning and highly functional web applications using React, Next.js, TypeScript, and modern web technologies.",
+		"Evaldas Mackonis, full-stack web and mobile developer. Building intuitive, high-performance applications with React, Next.js, React Native, TypeScript, and Firebase.",
 	url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://evaldas-portfolio.com",
 	email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "mackonis777@gmail.com",
-	ogImage: "/og-image.svg",
 	links: {
 		github: process.env.NEXT_PUBLIC_GITHUB_URL ?? "https://github.com/mackka2k",
 		linkedin:
@@ -37,7 +36,7 @@ export const techCardsItems: TechCardItem[] = [
 	},
 	{
 		name: "React",
-		description: "JavaScript Library",
+		description: "Web & React Native UI",
 		imageUrl: "/imgs/logos/react.svg",
 		bgColor: "bg-[#61DAFB]/20",
 	},
@@ -77,10 +76,12 @@ export interface PortfolioProject {
 	id: string;
 	heading: string;
 	subheading: string;
+	platform: string;
 	description: string;
+	highlights: string[];
 	imageUrl: string;
 	techStack: string[];
-	liveDemoUrl: string;
+	liveDemoUrl?: string;
 	sourceCodeUrl: string;
 }
 
@@ -89,8 +90,15 @@ export const portfolioProjects: PortfolioProject[] = [
 		id: "barteree",
 		heading: "Barteree",
 		subheading: "a modern item exchange app",
+		platform: "Mobile App (React Native)",
 		description:
 			"A modern mobile app for exchanging items locally and securely. Users can browse listings, add their own items, favorite offers, chat in real time, and verify their identity with OTP phone authentication. The app is built with React Native, TypeScript, Firebase, Zustand, and NativeWind.",
+		highlights: [
+			"OTP phone authentication and user verification via Firebase",
+			"Real-time chat between buyers and sellers",
+			"State management with Zustand and styling with NativeWind",
+			"Item listing creation, browsing, and favorites",
+		],
 		imageUrl: "/imgs/projects/portfolio-mockup1.jpg",
 		techStack: [
 			"ReactNative",
@@ -99,18 +107,23 @@ export const portfolioProjects: PortfolioProject[] = [
 			"Firebase",
 			"NativeWind",
 		],
-		liveDemoUrl: "",
 		sourceCodeUrl: "https://github.com/mackka2k/barteree-app",
 	},
 	{
 		id: "datingapp",
 		heading: "Swiperr",
 		subheading: "a simple dating application",
+		platform: "Mobile App (React Native)",
 		description:
 			"A mobile app that helps users connect and meet new people. Includes secure authentication, real-time chat, and a swipe-based interface for a modern dating experience.",
+		highlights: [
+			"Swipe-based matching interface built with React Native",
+			"Secure user authentication backed by Firebase",
+			"Real-time messaging between matched users",
+			"Responsive mobile UI styled with NativeWind",
+		],
 		imageUrl: "/imgs/projects/portfolio-mockup2.jpg",
 		techStack: ["ReactNative", "TypeScript", "Firebase", "NativeWind"],
-		liveDemoUrl: "",
-		sourceCodeUrl: "https://github.com/mackka2k/swiperr-app.git",
+		sourceCodeUrl: "https://github.com/mackka2k/swiperr-app",
 	},
 ];

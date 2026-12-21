@@ -1,5 +1,6 @@
+import { Mail } from "lucide-react";
 import Link from "next/link";
-import { siteConfig } from "../_lib/constants";
+import { portfolioProjects, siteConfig } from "../_lib/constants";
 import { BackgroundBeams } from "./ui/BackgroundBeams";
 import ShinyButton from "./ui/ShinyButton";
 
@@ -10,16 +11,10 @@ const navLinks = [
 	{ label: "Contact", href: "/#contact" },
 ];
 
-const projectLinks = [
-	{
-		label: "Barteree",
-		href: "https://github.com/mackka2k/barteree-app.git",
-	},
-	{
-		label: "Swiperr",
-		href: "https://github.com/mackka2k/swiperr-app.git",
-	},
-];
+const projectLinks = portfolioProjects.map((project) => ({
+	label: project.heading,
+	href: `/work/${project.id}`,
+}));
 
 const socialLinks = [
 	{ label: "LinkedIn", href: siteConfig.links.linkedin },
@@ -52,8 +47,12 @@ const Footer = () => {
 						to collaborate!
 					</h2>
 
-					<ShinyButton href={`mailto:${siteConfig.email}`}>
-						Schedule call
+					<ShinyButton
+						href={`mailto:${siteConfig.email}`}
+						icon={<Mail className="size-4" aria-hidden />}
+						iconPosition="left"
+					>
+						Email Me
 					</ShinyButton>
 				</div>
 
@@ -90,9 +89,7 @@ const Footer = () => {
 										key={label}
 										className="text-dark-200/60 hover:text-dark-200 dark:text-white/50 dark:hover:text-white"
 									>
-										<Link href={href} target="_blank" rel="noopener noreferrer">
-											{label}
-										</Link>
+										<Link href={href}>{label}</Link>
 									</li>
 								))}
 							</ul>

@@ -26,7 +26,9 @@ export const metadata: Metadata = {
 	description: siteConfig.description,
 	keywords: [
 		"web developer",
+		"mobile developer",
 		"React",
+		"React Native",
 		"Next.js",
 		"TypeScript",
 		"full-stack",
@@ -53,24 +55,15 @@ export const metadata: Metadata = {
 	openGraph: {
 		type: "website",
 		url: siteConfig.url,
-		title: "Evaldas - Full-Stack Developer",
+		title: "Evaldas - Full-Stack Web & Mobile Developer",
 		description:
-			"Explore my portfolio of innovative web applications built with React, Next.js, and modern technologies.",
-		images: [
-			{
-				url: siteConfig.ogImage,
-				width: 1200,
-				height: 630,
-				alt: "Evaldas Portfolio",
-			},
-		],
+			"Explore my portfolio of web and mobile applications built with React, Next.js, React Native, and TypeScript.",
 		siteName: "Evaldas Portfolio",
 	},
 	twitter: {
 		card: "summary_large_image",
 		title: siteConfig.title,
-		description: "Explore my portfolio of innovative web applications.",
-		images: [siteConfig.ogImage],
+		description: "Explore my portfolio of web and mobile applications.",
 	},
 };
 
@@ -78,10 +71,11 @@ const jsonLd = {
 	"@context": "https://schema.org",
 	"@type": "Person",
 	name: siteConfig.name,
-	description: "Full-stack web developer specialized in React and Next.js",
+	description:
+		"Full-stack web and mobile developer specialized in React, Next.js, and React Native",
 	url: siteConfig.url,
 	sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
-	jobTitle: "Full-Stack Developer",
+	jobTitle: "Full-Stack Web & Mobile Developer",
 	areaServed: "LT",
 };
 
@@ -99,6 +93,12 @@ export default function RootLayout({
 					type="application/ld+json"
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
 				/>
+				<a
+					href="#main-content"
+					className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[6000] focus:px-4 focus:py-2 focus:rounded-md focus:bg-green-500 focus:text-white focus:font-semibold focus:outline-none focus:ring-2 focus:ring-white"
+				>
+					Skip to main content
+				</a>
 				<ThemeProvider
 					attribute="class"
 					defaultTheme="dark"

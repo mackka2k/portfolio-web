@@ -1,17 +1,10 @@
 import Footer from "@/app/_components/Footer";
 import ProjectTechnologiesMini from "@/app/_components/ProjectTechnologiesMini";
-import { Navbar, type NavItem } from "@/app/_components/ui/Navbar";
+import SiteNavbar from "@/app/_components/SiteNavbar";
+import GridBackground from "@/app/_components/ui/GridBackground";
 import ShinyButton from "@/app/_components/ui/ShinyButton";
 import { portfolioProjects } from "@/app/_lib/constants";
-import {
-	BriefcaseBusiness,
-	Code,
-	Contact as ContactIcon,
-	Globe,
-	House,
-	MoveDown,
-	UserRound,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Code, Globe, MoveDown } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -45,24 +38,30 @@ export function generateMetadata({ params }: ProjectPageProps): Metadata {
 	};
 }
 
-const navItems: NavItem[] = [
-	{ name: "Home", link: "/", icon: <House /> },
-	{ name: "Work", link: "/#work", icon: <BriefcaseBusiness /> },
-	{ name: "About", link: "/#about", icon: <UserRound /> },
-	{ name: "Contact", link: "/#contact", icon: <ContactIcon /> },
-];
-
 const ProjectOverview = ({ params }: ProjectPageProps) => {
-	const project = portfolioProjects.find(
+	const projectIndex = portfolioProjects.findIndex(
 		(candidate) => candidate.id === params.projectName
 	);
+	const project = portfolioProjects[projectIndex];
 
 	if (!project) notFound();
+
+	const totalProjects = portfolioProjects.length;
+	const previousProject =
+		totalProjects > 1
+			? portfolioProjects[(projectIndex - 1 + totalProjects) % totalProjects]
+			: null;
+	const nextProject =
+		totalProjects > 1
+			? portfolioProjects[(projectIndex + 1) % totalProjects]
+			: null;
 
 	const {
 		heading,
 		subheading,
+		platform,
 		description,
+		highlights,
 		imageUrl,
 		techStack,
 		liveDemoUrl,
@@ -70,19 +69,20 @@ const ProjectOverview = ({ params }: ProjectPageProps) => {
 	} = project;
 
 	return (
-		<main className="flex flex-col px-5 sm:px-10 relative">
+		<main
+			id="main-content"
+			className="flex flex-col px-5 sm:px-10 relative"
+		>
 			<div className="max-w-7xl mx-auto w-full">
-				<Navbar navItems={navItems} />
+				<SiteNavbar basePath="/" />
 
 				<article className="pt-36">
-					<div
-						aria-hidden
-						className="h-screen w-full dark:bg-dark-100 bg-white dark:bg-grid-white/[0.04] bg-grid-black/[0.06] absolute top-0 left-0 flex items-center justify-center"
-					>
-						<div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-dark-100 bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
-					</div>
+					<GridBackground />
 
 					<div className="relative z-10">
+						<p className="text-center text-xs sm:text-sm uppercase tracking-widest font-semibold text-green-500 mb-3">
+							{platform}
+						</p>
 						<h1 className="text-[40px] md:text-6xl lg:text-7xl text-center max-w-5xl leading-normal tracking-wide uppercase mx-auto">
 							<span className="font-black">{heading}</span>
 							<br />
@@ -110,7 +110,7 @@ const ProjectOverview = ({ params }: ProjectPageProps) => {
 							/>
 						</div>
 
-						<div className="mt-8 mb-32 flex flex-col md:flex-row gap-10 md:gap-5 justify-between">
+						<div className="mt-8 mb-32 flex flex-col md:flex-row gap-10 md:gap-8 justify-between">
 							<div className="flex-1">
 								<h2 className="text-3xl min-[430px]:text-4xl md:text-5xl dark:text-stone-200 mb-5">
 									Project Overview
@@ -141,8 +141,82 @@ const ProjectOverview = ({ params }: ProjectPageProps) => {
 								</div>
 							</div>
 
-							<p className="flex-1">{description}</p>
+							<div className="flex-1 space-y-6">
+								<p className="leading-relaxed text-dark-200/80 dark:text-stone-200/80">
+									{description}
+								</p>
+								{highlights.length > 0 && (
+									<div>
+										<h3 className="text-lg font-semibold mb-3 dark:text-stone-200">
+											Key Features
+										</h3>
+										<ul className="space-y-2 list-none p-0">
+											{highlights.map((item) => (
+												<li
+													key={item}
+													className="flex items-start gap-2.5 text-sm sm:text-base text-dark-200/80 dark:text-stone-200/80"
+												>
+													<Check
+														className="size-4 text-green-500 mt-1 shrink-0"
+														aria-hidden
+													/>
+													<span>{item}</span>
+												</li>
+											))}
+										</ul>
+									</div>
+								)}
+							</div>
 						</div>
+
+						{(previousProject || nextProject) && (
+							<nav
+								aria-label="Project navigation"
+								className="mb-20 pt-8 border-t border-neutral-200 dark:border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4"
+							>
+								{previousProject ? (
+									<Link
+										href={`/work/${previousProject.id}`}
+										className="group flex items-center gap-3 p-4 rounded-lg border border-neutral-200 dark:border-dark-400 hover:border-green-500 dark:hover:border-green-500 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500"
+									>
+										<ArrowLeft
+											className="size-5 text-green-500 group-hover:-translate-x-1 transition-transform"
+											aria-hidden
+										/>
+										<div className="flex flex-col">
+											<span className="text-xs uppercase tracking-wider text-dark-200/60 dark:text-stone-200/60">
+												Previous Project
+											</span>
+											<span className="font-semibold dark:text-stone-200">
+												{previousProject.heading}
+											</span>
+										</div>
+									</Link>
+								) : (
+									<div />
+								)}
+
+								{nextProject && (
+									<Link
+										href={`/work/${nextProject.id}`}
+										className="group flex items-center justify-end gap-3 p-4 rounded-lg border border-neutral-200 dark:border-dark-400 hover:border-green-500 dark:hover:border-green-500 transition-colors text-right focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500"
+									>
+										<div className="flex flex-col">
+											<span className="text-xs uppercase tracking-wider text-dark-200/60 dark:text-stone-200/60">
+												Next Project
+											</span>
+											<span className="font-semibold dark:text-stone-200">
+												{nextProject.heading}
+											</span>
+										</div>
+										<ArrowRight
+											className="size-5 text-green-500 group-hover:translate-x-1 transition-transform"
+											aria-hidden
+										/>
+									</Link>
+								)}
+							</nav>
+						)}
 					</div>
 				</article>
 

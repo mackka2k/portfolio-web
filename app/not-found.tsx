@@ -8,7 +8,7 @@ const NotFoundPage = () => {
 			</h1>
 			<Link
 				href="/"
-				className="inline-block text-lg text-primary font-bold hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded"
+				className="inline-block text-lg text-green-500 font-bold hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded"
 			>
 				Go back home
 			</Link>

@@ -51,7 +51,7 @@ export const Navbar = ({ navItems, className }: NavbarProps) => {
 				}}
 				transition={{ duration: 0.2 }}
 				className={cn(
-					"flex max-w-fit fixed top-10 inset-x-0 mx-auto border border-dark-700 rounded-lg bg-dark-200 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] z-[5000] px-8 py-4 items-center justify-center space-x-4",
+					"flex max-w-fit fixed top-10 inset-x-0 mx-auto border border-neutral-200 dark:border-dark-700 rounded-lg bg-white/90 dark:bg-dark-200/90 backdrop-blur-md shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] z-[5000] px-8 py-4 items-center justify-center space-x-4",
 					className
 				)}
 			>
@@ -60,7 +60,7 @@ export const Navbar = ({ navItems, className }: NavbarProps) => {
 						key={`${navItem.name}-${idx}`}
 						href={navItem.link}
 						aria-label={navItem.name}
-						className="relative text-neutral-50 items-center flex space-x-1 hover:text-neutral-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded"
+						className="relative text-dark-200 dark:text-neutral-50 items-center flex space-x-1 hover:text-green-600 dark:hover:text-neutral-300 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded"
 					>
 						<span className="block sm:hidden" aria-hidden>
 							{navItem.icon}
