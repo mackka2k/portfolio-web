@@ -42,9 +42,9 @@ public/
 ### 1. Clone & install
 
 ```bash
-git clone https://github.com/mackka2k/portfolio-website.git
-cd portfolio-website
-npm install
+git clone https://github.com/mackka2k/portfolio-web.git
+cd portfolio-web
+npm ci
 ```
 
 ### 2. Configure environment
@@ -78,7 +78,7 @@ Visit [http://localhost:3000](http://localhost:3000).
 
 | Command              | Description                                 |
 | -------------------- | ------------------------------------------- |
-| `npm run dev`        | Start the dev server (Turbopack-compatible) |
+| `npm run dev`        | Start the dev server |
 | `npm run build`      | Production build                            |
 | `npm run start`      | Run the production server                   |
 | `npm run lint`       | Lint the codebase                           |
@@ -106,4 +106,4 @@ npm run build && npm run start
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for details.
+MIT License (as stated in this README; a separate license file is not included).
