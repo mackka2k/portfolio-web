@@ -1,10 +1,18 @@
 import Footer from "@/app/_components/Footer";
 import ProjectTechnologiesMini from "@/app/_components/ProjectTechnologiesMini";
+import ProjectPlaceholder from "@/app/_components/ProjectPlaceholder";
 import SiteNavbar from "@/app/_components/SiteNavbar";
 import GridBackground from "@/app/_components/ui/GridBackground";
 import ShinyButton from "@/app/_components/ui/ShinyButton";
 import { portfolioProjects } from "@/app/_lib/constants";
-import { ArrowLeft, ArrowRight, Check, Code, Globe, MoveDown } from "lucide-react";
+import {
+	ArrowLeft,
+	ArrowRight,
+	Check,
+	Code,
+	Globe,
+	MoveDown,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -69,10 +77,7 @@ const ProjectOverview = ({ params }: ProjectPageProps) => {
 	} = project;
 
 	return (
-		<main
-			id="main-content"
-			className="flex flex-col px-5 sm:px-10 relative"
-		>
+		<main id="main-content" className="flex flex-col px-5 sm:px-10 relative">
 			<div className="max-w-7xl mx-auto w-full">
 				<SiteNavbar basePath="/" />
 
@@ -100,14 +105,18 @@ const ProjectOverview = ({ params }: ProjectPageProps) => {
 						</div>
 
 						<div className="rounded-lg overflow-hidden" id="image">
-							<Image
-								src={imageUrl}
-								width={2000}
-								height={1000}
-								alt={`${heading} — ${subheading}`}
-								sizes="100vw"
-								priority
-							/>
+							{imageUrl.endsWith("/project-placeholder.svg") ? (
+								<ProjectPlaceholder />
+							) : (
+								<Image
+									src={imageUrl}
+									width={2000}
+									height={1000}
+									alt={`${heading} — ${subheading}`}
+									sizes="100vw"
+									priority
+								/>
+							)}
 						</div>
 
 						<div className="mt-8 mb-32 flex flex-col md:flex-row gap-10 md:gap-8 justify-between">

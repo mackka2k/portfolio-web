@@ -7,3 +7,32 @@
 		@apply motion-safe:scroll-smooth;
 	}
 }
+
+/* Shared, lightweight placeholder for projects without screenshots. */
+.project-preview-sky {
+	background-image: url("/imgs/projects/project-placeholder.svg");
+	animation: project-sky-drift 16s ease-in-out infinite alternate;
+	will-change: transform, opacity;
+}
+
+@keyframes project-sky-drift {
+	0% {
+		transform: translate3d(-2%, 1%, 0);
+		opacity: 0.6;
+	}
+	50% {
+		transform: translate3d(0, -1%, 0);
+		opacity: 0.9;
+	}
+	100% {
+		transform: translate3d(2%, -2%, 0);
+		opacity: 0.7;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.project-preview-sky {
+		animation: none;
+		will-change: auto;
+	}
+}

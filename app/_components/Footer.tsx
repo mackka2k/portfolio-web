@@ -11,10 +11,13 @@ const navLinks = [
 	{ label: "Contact", href: "/#contact" },
 ];
 
-const projectLinks = portfolioProjects.map((project) => ({
-	label: project.heading,
-	href: `/work/${project.id}`,
-}));
+const projectLinks = [
+	...portfolioProjects.slice(0, 4).map((project) => ({
+		label: project.heading,
+		href: `/work/${project.id}`,
+	})),
+	{ label: "All projects", href: "/#work" },
+];
 
 const socialLinks = [
 	{ label: "LinkedIn", href: siteConfig.links.linkedin },
@@ -35,16 +38,10 @@ const Footer = () => {
 				<div className="space-y-8 p-10">
 					<h2
 						id="contact-heading"
-						className="text-5xl font-bold max-w-2xl leading-[110%] relative z-10"
+						className="relative z-10 text-4xl font-bold tracking-tight sm:text-5xl"
 					>
-						Like what you see? Reach out{" "}
-						<Link
-							href={`mailto:${siteConfig.email}`}
-							className="text-green-500 hover:text-green-600 border-b-2 border-green-500 hover:border-green-600 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 rounded"
-						>
-							via email
-						</Link>{" "}
-						to collaborate!
+						Get in touch
+						<span className="text-green-600 dark:text-green-400">.</span>
 					</h2>
 
 					<ShinyButton

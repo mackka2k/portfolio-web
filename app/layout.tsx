@@ -55,15 +55,15 @@ export const metadata: Metadata = {
 	openGraph: {
 		type: "website",
 		url: siteConfig.url,
-		title: "Evaldas - Full-Stack Web & Mobile Developer",
+		title: "Evaldas - Full-Stack Developer",
 		description:
-			"Explore my portfolio of web and mobile applications built with React, Next.js, React Native, and TypeScript.",
+			"Explore web, mobile and desktop applications, internal tools and automation.",
 		siteName: "Evaldas Portfolio",
 	},
 	twitter: {
 		card: "summary_large_image",
 		title: siteConfig.title,
-		description: "Explore my portfolio of web and mobile applications.",
+		description: "Explore web, mobile and desktop applications.",
 	},
 };
 
@@ -72,10 +72,10 @@ const jsonLd = {
 	"@type": "Person",
 	name: siteConfig.name,
 	description:
-		"Full-stack web and mobile developer specialized in React, Next.js, and React Native",
+		"Full-stack developer building web, mobile and desktop applications and automation",
 	url: siteConfig.url,
 	sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
-	jobTitle: "Full-Stack Web & Mobile Developer",
+	jobTitle: "Full-Stack Developer",
 	areaServed: "LT",
 };
 

@@ -6,15 +6,12 @@ import Skills from "@/app/_components/Skills";
 
 const Homepage = () => {
 	return (
-		<main
-			id="main-content"
-			className="flex flex-col px-5 sm:px-10 relative"
-		>
+		<main id="main-content" className="flex flex-col px-5 sm:px-10 relative">
 			<div className="max-w-7xl mx-auto w-full">
 				<SiteNavbar />
 				<HeroSection />
-				<Skills />
 				<ProjectsSection />
+				<Skills />
 				<Footer />
 			</div>
 		</main>
